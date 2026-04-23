@@ -13,6 +13,7 @@ export default function RegisterForm() {
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
+  const [success, setSuccess] = useState(false)
   const [loading, setLoading] = useState(false)
 
   async function handleSubmit(e: React.FormEvent) {
@@ -30,7 +31,7 @@ export default function RegisterForm() {
 
     setLoading(true)
     const supabase = createClient()
-    const { error } = await supabase.auth.signUp({ email, password })
+    const { data, error } = await supabase.auth.signUp({ email, password })
 
     if (error) {
       setError(error.message)
@@ -38,8 +39,28 @@ export default function RegisterForm() {
       return
     }
 
-    router.push("/dashboard")
-    router.refresh()
+    // Se o usuário já está confirmado (confirmação desativada no Supabase), redireciona
+    if (data.user?.confirmed_at || data.session) {
+      router.push("/dashboard")
+      router.refresh()
+      return
+    }
+
+    // Confirmação de email necessária
+    setSuccess(true)
+    setLoading(false)
+  }
+
+  if (success) {
+    return (
+      <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4 text-center space-y-2">
+        <p className="font-medium text-emerald-800">Conta criada! Confirme seu email</p>
+        <p className="text-sm text-emerald-700">
+          Enviamos um link de confirmação para <strong>{email}</strong>.<br />
+          Clique no link do email e depois volte para fazer login.
+        </p>
+      </div>
+    )
   }
 
   return (
