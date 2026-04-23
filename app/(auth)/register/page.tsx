@@ -20,6 +20,9 @@ export default function RegisterPage() {
             Entrar
           </Link>
         </p>
+        <p className="mt-6 text-center text-xs text-muted-foreground/60">
+          desenvolvido por <span className="font-medium">EngenharIA</span>
+        </p>
       </CardContent>
     </Card>
   )
