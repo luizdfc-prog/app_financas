@@ -154,7 +154,7 @@ export default function TransactionsList({
               {filtered.map((transaction) => (
                 <div
                   key={transaction.id}
-                  className="flex items-center justify-between px-6 py-4 hover:bg-slate-50 transition-colors"
+                  className="flex items-center justify-between px-6 py-4 hover:bg-accent transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
