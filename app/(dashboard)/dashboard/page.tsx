@@ -5,10 +5,12 @@ export default async function DashboardPage() {
   const supabase = await createClient()
 
   const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, "0")
-  const startOfMonth = `${year}-${month}-01`
-  const endOfMonth = `${year}-${month}-31`
+  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1)
+    .toISOString()
+    .split("T")[0]
+  const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1)
+    .toISOString()
+    .split("T")[0]
 
   const { data: allTransactions } = await supabase
     .from("transactions")
@@ -19,7 +21,7 @@ export default async function DashboardPage() {
     .from("transactions")
     .select("*")
     .gte("date", startOfMonth)
-    .lte("date", endOfMonth)
+    .lt("date", startOfNextMonth)
 
   return (
     <DashboardClient
