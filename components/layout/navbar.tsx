@@ -2,21 +2,28 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { LayoutDashboard, ArrowLeftRight, LogOut, Menu, X } from "lucide-react"
+import { LayoutDashboard, ArrowLeftRight, LogOut, Menu, X, Settings, Sun, Moon } from "lucide-react"
 import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { createClient } from "@/lib/supabase/client"
+import { useTheme } from "@/components/theme-provider"
 
 const navLinks = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/transactions", label: "Transações", icon: ArrowLeftRight },
+  { href: "/settings", label: "Configurações", icon: Settings },
 ]
 
 export default function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { resolvedTheme, setTheme } = useTheme()
+
+  function toggleTheme() {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark")
+  }
 
   async function handleLogout() {
     const supabase = createClient()
@@ -26,7 +33,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="border-b bg-white shadow-sm">
+    <header className="border-b bg-card shadow-sm">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-2">
@@ -55,7 +62,19 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
+            {/* Theme toggle */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              title={resolvedTheme === "dark" ? "Modo claro" : "Modo escuro"}
+            >
+              {resolvedTheme === "dark"
+                ? <Sun className="h-4 w-4" />
+                : <Moon className="h-4 w-4" />}
+            </Button>
+
             <Button
               variant="ghost"
               size="sm"
@@ -65,6 +84,7 @@ export default function Navbar() {
               <LogOut className="h-4 w-4" />
               Sair
             </Button>
+
             <Button
               variant="ghost"
               size="icon"
