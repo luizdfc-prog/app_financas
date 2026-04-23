@@ -89,7 +89,14 @@ export default function TransactionDialog({
     setError(null)
     const supabase = createClient()
 
-    const payload = {
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      setError("Sessão expirada. Faça login novamente.")
+      setLoading(false)
+      return
+    }
+
+    const fields = {
       type,
       amount: numAmount,
       description,
@@ -100,7 +107,7 @@ export default function TransactionDialog({
     if (transaction) {
       const { data, error } = await supabase
         .from("transactions")
-        .update(payload)
+        .update(fields)
         .eq("id", transaction.id)
         .select()
         .single()
@@ -113,7 +120,7 @@ export default function TransactionDialog({
     } else {
       const { data, error } = await supabase
         .from("transactions")
-        .insert(payload)
+        .insert({ ...fields, user_id: user.id })
         .select()
         .single()
       if (error) {
