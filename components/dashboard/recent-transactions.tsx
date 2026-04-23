@@ -32,15 +32,15 @@ export default function RecentTransactions({
       </CardHeader>
       <CardContent className="p-0">
         {transactions.length === 0 ? (
-          <div className="flex items-center justify-center h-48 text-muted-foreground text-sm">
+          <div className="flex items-center justify-center h-24 text-muted-foreground text-sm">
             Nenhuma transação registrada
           </div>
         ) : (
-          <div className="divide-y">
+          <div className="grid sm:grid-cols-2">
             {transactions.map((t) => (
               <div
                 key={t.id}
-                className="flex items-center justify-between px-6 py-3"
+                className="flex items-center justify-between px-6 py-3 border-b border-border"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div

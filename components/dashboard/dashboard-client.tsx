@@ -6,6 +6,7 @@ import { TrendingUp, TrendingDown, Wallet } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { type Transaction } from "@/lib/supabase/types"
 import ExpensesByCategoryChart from "./expenses-by-category-chart"
+import IncomeByCategoryChart from "./income-by-category-chart"
 import RecentTransactions from "./recent-transactions"
 
 function formatCurrency(value: number) {
@@ -99,8 +100,10 @@ export default function DashboardClient({
 
       <div className="grid gap-6 lg:grid-cols-2">
         <ExpensesByCategoryChart transactions={monthTransactions} />
-        <RecentTransactions transactions={allTransactions.slice(0, 5)} />
+        <IncomeByCategoryChart transactions={monthTransactions} />
       </div>
+
+      <RecentTransactions transactions={allTransactions.slice(0, 5)} />
     </div>
   )
 }
